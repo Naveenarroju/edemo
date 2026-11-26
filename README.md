@@ -16,7 +16,27 @@ This is an [Expo](https://expo.dev) project created with [`create-expo-app`](htt
    npx expo start
    ```
 
-In the output, you'll find options to open the app in a
+3. Run the app on your preferred platform:
+
+    - **Android:**
+     - **Using an emulator:**
+       1. Start an Android emulator.
+       2. Run `npm run start` (or `npx expo start`).
+       3. Press `a` in the Expo terminal to open the app.
+     - **Using a physical device:**
+       1. Enable **Developer options** and **USB debugging** on the device.
+       2. Connect the device by USB and approve the debugging prompt.
+       3. Run `adb devices` and confirm the device appears as `device` (not `unauthorized`).
+       4. If `adb` is unavailable, install Android SDK Platform-Tools.
+       5. Run `npm run start` and press `a` in the Expo terminal.
+       6. Install Expo Go if prompted.
+     
+   - **iOS:** `npx expo start --ios` (requires macOS with an iOS simulator, or use Expo Go on an iPhone)
+   - **Web:** `npx expo start --web`
+
+   
+
+   Alternatively, run `npx expo start` and choose a platform from the terminal options. You can also open the app in a:
 
 - [development build](https://docs.expo.dev/develop/development-builds/introduction/)
 - [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
@@ -27,13 +47,17 @@ You can start developing by editing the files inside the **src/app** directory. 
 
 ## Get a fresh project
 
-When you're ready, run:
+To reset the initial project and start with a blank app:
 
-```bash
-npm run reset-project
-```
+1. Open a terminal in the project directory (`d:\edemo`).
+2. Run the reset command:
 
-This command will move the starter code to the **example** directory and create a blank **src/app** directory where you can start developing.
+   ```bash
+   npm run reset-project
+   ```
+
+3. The command moves the starter code to the **example** directory and creates a blank **src/app** directory.
+4. Start developing in **src/app**, then run `npx expo start` to launch the app.
 
 ### Other setup steps
 
