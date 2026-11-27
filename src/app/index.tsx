@@ -8,6 +8,9 @@ export default function Index() {
       <Link href="/audioFeature" style={styles.button}>
         🎧 Go to Audio Feature
       </Link>
+      <Link href="/videoFeature" style={styles.button}>
+        📷 Go to Video Feature
+      </Link>
     </View>
   );
 }

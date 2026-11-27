@@ -35,7 +35,15 @@
         }
       ],
       "./plugins/withWindowsCmake",
-      "expo-audio"
+      "expo-audio",
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "Allow edemo to access the camera to take photos and videos.",
+          "microphonePermission": "Allow edemo to use the microphone when recording videos.",
+          "recordAudioAndroid": true
+        }
+      ]
     ],
     "experiments": {
       "typedRoutes": true,
