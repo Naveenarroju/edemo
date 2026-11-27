@@ -34,7 +34,8 @@
           "imageWidth": 76
         }
       ],
-      "./plugins/withWindowsCmake"
+      "./plugins/withWindowsCmake",
+      "expo-audio"
     ],
     "experiments": {
       "typedRoutes": true,

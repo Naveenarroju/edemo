@@ -8,7 +8,7 @@ import {
     useAudioRecorderState,
 } from 'expo-audio';
 import { useState } from 'react';
-import { Alert, Pressable, StyleSheet, Text, View } from 'react-native';
+import { Alert, Linking, Pressable, StyleSheet, Text, View } from 'react-native';
 
 function formatDuration(durationMillis: number) {
   const totalSeconds = Math.floor(durationMillis / 1000);
@@ -57,6 +57,15 @@ export default function AudioFeature() {
         Alert.alert(
           'Microphone permission required',
           'Allow microphone access in your device settings to record audio.',
+          [
+            { text: 'Cancel', style: 'cancel' },
+            {
+              text: 'Open Settings',
+              onPress: () => {
+                void Linking.openSettings();
+              },
+            },
+          ],
         );
         return;
       }
