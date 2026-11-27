@@ -4,15 +4,9 @@ import { StyleSheet, Text, View } from "react-native";
 export default function Index() {
   return (
     <View style={styles.container}>
-      <Text>Hello world!</Text>
-      <Link href="/about">
-        <Text>About</Text>
-      </Link>
-      <Link href="/profile">
-        <Text>Profile</Text>
-      </Link>
-      <Link href="/products">
-        <Text>Products</Text>
+      <Text>Native Feature Hub</Text>
+      <Link href="/audioFeature" style={styles.button}>
+        🎧 Go to Audio Feature
       </Link>
     </View>
   );
@@ -23,5 +17,15 @@ const styles = StyleSheet.create({
     flex: 1,
     alignItems: "center",
     justifyContent: "center",
+  },
+  button: {
+    marginTop: 12,
+    backgroundColor: "#5b4bdb",
+    paddingVertical: 12,
+    paddingHorizontal: 20,
+    borderRadius: 10,
+    color: "#ffffff",
+    fontWeight: "600",
+    overflow: "hidden",
   },
 });
