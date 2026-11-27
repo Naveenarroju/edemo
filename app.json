@@ -1,6 +1,6 @@
 {
   "expo": {
-    "name": "edemo",
+    "name": "Native Features Playground",
     "slug": "edemo",
     "version": "1.0.0",
     "orientation": "portrait",
@@ -11,6 +11,19 @@
       "icon": "./assets/expo.icon"
     },
     "android": {
+      "permissions": [
+        "CAMERA",
+        "RECORD_AUDIO",
+        "POST_NOTIFICATIONS",
+        "VIBRATE",
+        "ACCESS_COARSE_LOCATION",
+        "ACCESS_FINE_LOCATION",
+        "ACCESS_BACKGROUND_LOCATION",
+        "READ_CONTACTS",
+        "WRITE_CONTACTS",
+        "READ_CALENDAR",
+        "WRITE_CALENDAR"
+      ],
       "adaptiveIcon": {
         "backgroundColor": "#E6F4FE",
         "foregroundImage": "./assets/images/android-icon-foreground.png",
@@ -35,15 +48,80 @@
         }
       ],
       "./plugins/withWindowsCmake",
-      "expo-audio",
+      [
+        "expo-audio",
+        {
+          "microphonePermission": "Allow Native Features Playground to record audio.",
+          "recordAudioAndroid": true,
+          "enableBackgroundPlayback": false,
+          "enableBackgroundRecording": false
+        }
+      ],
       [
         "expo-camera",
         {
-          "cameraPermission": "Allow edemo to access the camera to take photos and videos.",
-          "microphonePermission": "Allow edemo to use the microphone when recording videos.",
+          "cameraPermission": "Allow Native Features Playground to take photos and videos.",
+          "microphonePermission": "Allow Native Features Playground to record video audio.",
           "recordAudioAndroid": true
         }
-      ]
+      ],
+      [
+        "expo-speech-recognition",
+        {
+          "microphonePermission": "Allow Native Features Playground to recognize speech.",
+          "speechRecognitionPermission": "Allow Native Features Playground to recognize speech.",
+          "androidSpeechServicePackages": [
+            "com.google.android.googlequicksearchbox"
+          ]
+        }
+      ],
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "Allow Native Features Playground to read your location while testing.",
+          "locationAlwaysAndWhenInUsePermission": "Allow Native Features Playground to test background location.",
+          "isAndroidBackgroundLocationEnabled": true,
+          "isAndroidForegroundServiceEnabled": true
+        }
+      ],
+      "expo-notifications",
+      [
+        "expo-contacts",
+        {
+          "contactsPermission": "Allow Native Features Playground to read and create test contacts."
+        }
+      ],
+      [
+        "expo-calendar",
+        {
+          "calendarPermission": "Allow Native Features Playground to read calendars and create a test event."
+        }
+      ],
+      [
+        "expo-sensors",
+        {
+          "motionPermission": "Allow Native Features Playground to read device motion."
+        }
+      ],
+      "expo-secure-store",
+      "expo-sharing",
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Allow Native Features Playground to pick photos."
+        }
+      ],
+      [
+        "expo-media-library",
+        {
+          "photosPermission": "Allow Native Features Playground to read photos.",
+          "savePhotosPermission": "Allow Native Features Playground to save test images.",
+          "granularPermissions": [
+            "photo"
+          ]
+        }
+      ],
+      "expo-asset"
     ],
     "experiments": {
       "typedRoutes": true,
